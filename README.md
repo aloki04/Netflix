@@ -44,7 +44,7 @@ Then open the local development URL shown in the terminal.
 
 ## Demo Video
 
-Demo video link: YOUR_GOOGLE_DRIVE_LINK
+Demo video link: https://drive.google.com/drive/folders/1FLUtvoSmHP0vNbCEvrqq5kHZ8uEwSR0x?usp=drive_link
 
 ---
 

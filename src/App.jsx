@@ -4,7 +4,7 @@ import { MdThumbUp, MdAdd } from "react-icons/md";
 import { Sun, Moon } from "lucide-react";
 
 
-//STYLES
+
 const circleBtn = {
   width: "34px",
   height: "34px",
@@ -18,7 +18,7 @@ const circleBtn = {
   justifyContent: "center"
 };
 
-//DATA
+
 const featured = {
   title: "The Land of Dragons",
   type:"movie",
@@ -156,7 +156,7 @@ const movies = [
 ];
 
 export default function App() {
-  const [activePage, setActivePage] = useState("home"); // Add this line
+  const [activePage, setActivePage] = useState("home"); 
   const [mobileMenu, setMobileMenu] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
 const filteredMovies =
@@ -211,7 +211,7 @@ const filteredMovies =
   }
 
   if (selected) return <FullscreenPlayer movie={selected} onClose={() => setSelected(null)} isMobile={isMobile} />;
-  if (detailsMovie) return <DetailsModal movie={detailsMovie} onClose={() => setDetailsMovie(null)} isMobile={isMobile} />;
+  if (detailsMovie) return <DetailsModal movie={detailsMovie} onClose={() => setDetailsMovie(null)} isMobile={isMobile} setSelected={setSelected} />;
 
   return (
     <div
@@ -287,7 +287,7 @@ color: darkMode ? "white" : "black", display: "flex", alignItems: "center", just
         </div>
       </div>
 
-      {/* mobile dropdown menu */}
+      
       {isMobile && mobileMenu && (
         <div style={{ position: "fixed", top: "70px", width: "100%", background: darkMode ? "rgba(0,0,0,0.9)" : "#ffffff", zIndex: 100, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <span
@@ -379,13 +379,13 @@ color: darkMode ? "white" : "black", display: "flex", alignItems: "center", just
                       </div>
                       <button style={circleBtn} onClick={(e) => { e.stopPropagation(); setDetailsMovie(movie); }}><ChevronDown size={18} /></button>
                     </div>
-                    {/*Hover*/}
+                    
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px", fontSize: "12px", fontWeight: "bold" }}>
                        <span style={{ border: "1px solid #777", padding: "0 6px", borderRadius: "2px" }}>{movie.rating}</span>
                        <span>{movie.duration}</span>
                        <span style={{ border: "1px solid #777", padding: "0 4px", borderRadius: "2px", fontSize: "10px" }}>{movie.quality}</span>
                     </div>
-                    {/* Hover Genres */}
+                    
                     <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px", marginTop: "10px", fontSize: "12px" }}>
                        {movie.genres.map((tag, index) => (
                          <React.Fragment key={tag}>
@@ -405,7 +405,7 @@ color: darkMode ? "white" : "black", display: "flex", alignItems: "center", just
   );
 }
 
-function DetailsModal({ movie, onClose, isMobile }) {
+function DetailsModal({ movie, onClose, isMobile, setSelected }) {
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.85)", zIndex: 1000, display: "flex", justifyContent: "center", alignItems: isMobile ? "flex-end" : "flex-start", padding: isMobile ? "0" : "40px", overflowY: "auto" }}>
       <div style={{ background: "#181818", width: "100%", maxWidth: "850px", borderRadius: isMobile ? "20px 20px 0 0" : "12px", overflow: "hidden", position: "relative" }}>
@@ -415,7 +415,7 @@ function DetailsModal({ movie, onClose, isMobile }) {
           <div style={{ position: "absolute", bottom: isMobile ? 20 : 40, left: isMobile ? 20 : 40 }}>
              <h1 style={{ fontSize: isMobile ? "28px" : "50px", margin: 0, color: "white", fontWeight: "bold" }}>{movie.title}</h1>
              <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-                <button style={{ padding: isMobile ? "8px 20px" : "10px 30px", fontSize: isMobile ? "14px" : "18px", fontWeight: "bold", borderRadius: "4px", border: "none", cursor: "pointer", background: "white", color: "black" }} onClick={() => setSelected(movie)}>▶ Play</button>
+                <button style={{ padding: isMobile ? "8px 20px" : "10px 30px", fontSize: isMobile ? "14px" : "18px", fontWeight: "bold", borderRadius: "4px", border: "none", cursor: "pointer", background: "white", color: "black" }} onClick={() => { setSelected(movie); onClose(); }}>▶ Play</button>
                 <button style={circleBtn}><MdAdd size={isMobile ? 18 : 24} /></button>
                 <button style={circleBtn}><MdThumbUp size={isMobile ? 18 : 24} /></button>
              </div>
@@ -533,12 +533,12 @@ function FullscreenPlayer({ movie, onClose, isMobile }) {
           style={{ width: "100%", height: "100%", pointerEvents: "auto", zIndex: 1 }}
           onTouchEnd={(e) => {
             if (!e) return;
-            // Only toggle when the touch target is the video element itself (not native controls)
+            
             if (e.target === e.currentTarget) {
               e.stopPropagation();
               togglePlay(e);
             } else {
-              // let native controls handle the event but prevent parent from toggling
+              
               e.stopPropagation();
             }
           }}
